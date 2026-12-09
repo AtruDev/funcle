@@ -1,0 +1,11 @@
+{
+  "app": {
+    "tagline": "Adivinhe a função pelo gráfico.",
+    "comingSoon": "Em construção. Volte em breve!"
+  },
+  "language": {
+    "label": "Idioma",
+    "pt": "Português",
+    "en": "English"
+  }
+}

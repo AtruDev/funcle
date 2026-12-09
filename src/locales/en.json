@@ -1,0 +1,11 @@
+{
+  "app": {
+    "tagline": "Guess the function from its graph.",
+    "comingSoon": "Under construction. Come back soon!"
+  },
+  "language": {
+    "label": "Language",
+    "pt": "Português",
+    "en": "English"
+  }
+}

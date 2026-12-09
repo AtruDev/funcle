@@ -1,0 +1,107 @@
+:root {
+  --bg: #f8fafc;
+  --fg: #0f172a;
+  --muted: #64748b;
+  --target: #1d4ed8;
+  --guess: #ea580c;
+  --match: #16a34a;
+  --surface: #ffffff;
+  --border: #cbd5e1;
+  color-scheme: light dark;
+  font-family:
+    system-ui,
+    -apple-system,
+    'Segoe UI',
+    Roboto,
+    sans-serif;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0b1120;
+    --fg: #e2e8f0;
+    --muted: #94a3b8;
+    --target: #60a5fa;
+    --guess: #fb923c;
+    --match: #4ade80;
+    --surface: #111827;
+    --border: #334155;
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  background: var(--bg);
+  color: var(--fg);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.home {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  padding: 16px;
+}
+
+.home__top {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.lang select {
+  font: inherit;
+  color: var(--fg);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 6px 10px;
+}
+
+.home__hero {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 8px;
+}
+
+.home__logo {
+  width: 120px;
+  fill: none;
+  stroke: var(--target);
+  stroke-width: 6;
+  stroke-linecap: round;
+}
+
+.home h1 {
+  margin: 0;
+  font-size: clamp(2.5rem, 10vw, 4rem);
+  letter-spacing: -0.03em;
+}
+
+.home__tagline {
+  margin: 0;
+  font-size: 1.125rem;
+}
+
+.home__soon {
+  margin: 0;
+  color: var(--muted);
+}
