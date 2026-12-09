@@ -5,6 +5,7 @@ import {
   HINT_KINDS,
   WINDOW,
   checkGuess,
+  hintsAllowed,
   roundPoints,
   type ExpressionError,
 } from '@shared/index.ts';
@@ -12,7 +13,7 @@ import { GraphCanvas } from '../graph/GraphCanvas.tsx';
 import type { Point } from '../graph/runs.ts';
 import { useAuth } from '../lib/auth.ts';
 import type { HintData, Mode, RoundInfo } from './api.ts';
-import { displayExpression, displayNumber } from './format.ts';
+import { displayDate, displayExpression, displayNumber } from './format.ts';
 import { applyKey, type KeyAction } from './keyboard.ts';
 import { MathKeyboard } from './MathKeyboard.tsx';
 import { ResultScreen } from './ResultScreen.tsx';
@@ -87,12 +88,27 @@ function hintMarkers(hints: readonly HintData[]): Point[] {
 
 function RoundHeader({ round }: { round: RoundInfo }) {
   const { t } = useTranslation();
+  const lang = useLang();
   const game = useGame();
   const back = (
     <a href="#" className="game__back">
       ← Funcle
     </a>
   );
+
+  if (round.mode === 'daily') {
+    return (
+      <header className="game__top">
+        {back}
+        <span>
+          {t('modes.daily')} · {t('game.level', { level: round.level })}
+        </span>
+        <span className="game__score">
+          {round.dailyDate ? displayDate(round.dailyDate, lang) : ''}
+        </span>
+      </header>
+    );
+  }
 
   if (round.mode === 'infinite') {
     const lives = livesAfter(round);
@@ -183,6 +199,7 @@ function RoundView() {
   const inputRef = useRef<HTMLInputElement>(null);
   const pendingCaret = useRef<number | null>(null);
   const [touch] = useState(coarsePointer);
+  const [confirmGiveUp, setConfirmGiveUp] = useState(false);
 
   // preview ao vivo com 200 ms de atraso
   useEffect(() => {
@@ -323,7 +340,7 @@ function RoundView() {
           </div>
           <div className="game__info">
             <span>
-              {round.mode === 'infinite'
+              {round.mode !== 'classic'
                 ? t('game.attemptsOf', { count: round.attempts, max: round.maxAttempts })
                 : round.attempts > 0
                   ? t('game.attempts', { count: round.attempts })
@@ -366,10 +383,19 @@ function RoundView() {
               <button
                 type="button"
                 className="btn btn--ghost"
-                onClick={() => void skip()}
+                onClick={() => {
+                  // no diário, desistir é definitivo: pede um segundo toque
+                  if (round.mode === 'daily' && !confirmGiveUp) setConfirmGiveUp(true);
+                  else void skip();
+                }}
+                onBlur={() => setConfirmGiveUp(false)}
                 disabled={busy}
               >
-                {t('game.skip')}
+                {round.mode !== 'daily'
+                  ? t('game.skip')
+                  : confirmGiveUp
+                    ? t('game.giveUpConfirm')
+                    : t('game.giveUp')}
               </button>
               <button
                 type="button"
@@ -392,7 +418,7 @@ function RoundView() {
           )}
         </div>
 
-        <HintButtons round={round} lang={lang} />
+        {hintsAllowed(round.mode) && <HintButtons round={round} lang={lang} />}
 
         <MathKeyboard lang={lang} onKey={onKey} disabled={!playing} />
 

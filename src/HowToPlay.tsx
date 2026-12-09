@@ -33,6 +33,9 @@ export function HowToPlay() {
       <h2>{t('howto.modes')}</h2>
       <ul className="howto__list">
         <li>
+          <strong>{t('modes.daily')}:</strong> {t('howto.daily')}
+        </li>
+        <li>
           <strong>{t('modes.classic')}:</strong> {t('modes.classicText')}
         </li>
         <li>

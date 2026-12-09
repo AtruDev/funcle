@@ -52,7 +52,9 @@
     "solved_zero": "0 acertos",
     "attempts_zero": "0 tentativas",
     "attemptsOf_zero": "0 de {{max}} tentativas",
-    "lives_zero": "sem vidas"
+    "lives_zero": "sem vidas",
+    "giveUp": "Desistir",
+    "giveUpConfirm": "Desistir de vez?"
   },
   "keys": {
     "left": "Mover o cursor para a esquerda",
@@ -96,7 +98,8 @@
     "game_over": "Essa partida já terminou.",
     "invalid_expression": "O servidor não entendeu a expressão.",
     "hint_unavailable": "Essa dica não está disponível nesta rodada.",
-    "mode_not_available": "Esse modo ainda não está disponível."
+    "mode_not_available": "Esse modo ainda não está disponível.",
+    "hints_not_allowed": "O desafio do dia não tem dicas."
   },
   "profile": {
     "title": "Perfil",
@@ -122,7 +125,10 @@
     "infinite": "Infinito",
     "infiniteText": "Rodadas sem fim e 3 vidas. Pular ou errar 6 vezes custa uma vida.",
     "daily": "Desafio do dia",
-    "soon": "Em breve"
+    "dailyText": "A mesma função para todo mundo, 6 tentativas. Uma por dia.",
+    "dailyPlaying": "Você começou o de hoje. Continue de onde parou.",
+    "dailySolved": "Feito hoje: {{count}}/{{max}}.",
+    "dailyMissed": "Hoje não deu. Amanhã tem outro."
   },
   "hints": {
     "label": "Dicas",
@@ -167,6 +173,31 @@
     "syntaxAbs": "módulo",
     "syntaxLog": "logaritmo natural e exponencial",
     "syntaxConst": "constantes (pi também vale)",
-    "syntaxDecimal": "decimais com vírgula ou ponto"
+    "syntaxDecimal": "decimais com vírgula ou ponto",
+    "daily": "uma função por dia, igual para todo mundo, com 6 tentativas e sem dicas. Vira à meia-noite de Brasília."
+  },
+  "daily": {
+    "title": "Desafio de {{date}}",
+    "solved": "Acertou em {{count}} de {{max}} tentativas.",
+    "notSolved": "Não foi hoje.",
+    "gridLabel": "Suas tentativas, da mais distante à certa",
+    "next": "Próximo desafio em"
+  },
+  "ranking": {
+    "title": "Ranking",
+    "daily": "Diário",
+    "weekly": "Semanal",
+    "infinite": "Infinito",
+    "dailyAbout": "Menos tentativas; empate pelo menor tempo",
+    "weeklyAbout": "Melhor partida do clássico na semana",
+    "infiniteAbout": "Mais acertos numa partida do infinito na semana; empate por menos dicas",
+    "week": "{{from}} a {{to}}",
+    "error": "Não foi possível carregar o ranking.",
+    "empty": "Ninguém entrou neste ranking ainda.",
+    "hints_one": "{{count}} dica",
+    "hints_other": "{{count}} dicas",
+    "joinAnonymous": "Para aparecer no ranking, entre com Google e escolha um nome.",
+    "joinUsername": "Para aparecer no ranking, escolha um nome.",
+    "joinLink": "Ir para o perfil"
   }
 }

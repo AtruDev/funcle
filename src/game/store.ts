@@ -3,6 +3,7 @@ import { checkGuess, type ExpressionError } from '@shared/index.ts';
 import {
   ApiError,
   defaultApi,
+  type Attempt,
   type GameApi,
   type HintKind,
   type Mode,
@@ -20,7 +21,25 @@ export type FinishedRound = {
   hintCost: number;
   points: number;
   expression: string;
+  /** Tentativas da rodada: a grade do diário sai daqui. */
+  history: Attempt[];
+  /** Data do desafio (só no diário). */
+  dailyDate?: string;
 };
+
+/** Rodada encerrada no formato da tela de resultado. */
+function finishedRound(round: RoundInfo, answer: string | null): FinishedRound {
+  return {
+    level: round.level,
+    status: round.status,
+    attempts: round.attempts,
+    hintCost: round.hintCost,
+    points: round.points,
+    expression: answer ?? round.expression ?? '',
+    history: round.history,
+    ...(round.dailyDate ? { dailyDate: round.dailyDate } : {}),
+  };
+}
 
 /** Retorno do último Testar, para a mensagem abaixo do campo. */
 export type Feedback =
@@ -110,6 +129,17 @@ export const useGame = create<GameState>((set, get) => ({
     });
     try {
       const round = await get().api.startRound(mode);
+      if (round.status !== 'playing') {
+        // diário já jogado hoje: vai direto para o resultado
+        set({
+          current: round,
+          gameId: round.gameId,
+          answer: round.expression ?? null,
+          history: [finishedRound(round, round.expression ?? null)],
+          finished: true,
+        });
+        return;
+      }
       set({ current: round, gameId: round.gameId });
     } catch (err) {
       set({ current: null, loadError: codeOf(err) });
@@ -191,14 +221,7 @@ export const useGame = create<GameState>((set, get) => ({
     const { current, answer, history, gameId, api, busy, mode } = get();
     if (!current || current.status === 'playing' || busy) return;
 
-    const done: FinishedRound = {
-      level: current.level,
-      status: current.status,
-      attempts: current.attempts,
-      hintCost: current.hintCost,
-      points: current.points,
-      expression: answer ?? '',
-    };
+    const done = finishedRound(current, answer);
     const newHistory = [...history, done];
 
     if (isLastRound(current)) {

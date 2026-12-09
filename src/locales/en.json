@@ -52,7 +52,9 @@
     "solved_zero": "0 solved",
     "attempts_zero": "0 tries",
     "attemptsOf_zero": "0 of {{max}} tries",
-    "lives_zero": "no lives"
+    "lives_zero": "no lives",
+    "giveUp": "Give up",
+    "giveUpConfirm": "Give up for good?"
   },
   "keys": {
     "left": "Move cursor left",
@@ -96,7 +98,8 @@
     "game_over": "This game is already over.",
     "invalid_expression": "The server couldn't read the expression.",
     "hint_unavailable": "This hint is not available for this round.",
-    "mode_not_available": "This mode is not available yet."
+    "mode_not_available": "This mode is not available yet.",
+    "hints_not_allowed": "The daily challenge has no hints."
   },
   "profile": {
     "title": "Profile",
@@ -122,7 +125,10 @@
     "infinite": "Endless",
     "infiniteText": "Endless rounds and 3 lives. Skipping or missing 6 times costs a life.",
     "daily": "Daily challenge",
-    "soon": "Coming soon"
+    "dailyText": "The same function for everyone, 6 tries. One a day.",
+    "dailyPlaying": "You've started today's. Pick up where you left off.",
+    "dailySolved": "Done today: {{count}}/{{max}}.",
+    "dailyMissed": "Not today. A new one comes tomorrow."
   },
   "hints": {
     "label": "Hints",
@@ -167,6 +173,31 @@
     "syntaxAbs": "absolute value",
     "syntaxLog": "natural log and exponential",
     "syntaxConst": "constants (pi also works)",
-    "syntaxDecimal": "decimals with a point or a comma"
+    "syntaxDecimal": "decimals with a point or a comma",
+    "daily": "one function a day, the same for everyone, with 6 tries and no hints. Resets at midnight Brasília time."
+  },
+  "daily": {
+    "title": "Challenge of {{date}}",
+    "solved": "Solved in {{count}} of {{max}} tries.",
+    "notSolved": "Not today.",
+    "gridLabel": "Your tries, from farthest to correct",
+    "next": "Next challenge in"
+  },
+  "ranking": {
+    "title": "Leaderboard",
+    "daily": "Daily",
+    "weekly": "Weekly",
+    "infinite": "Endless",
+    "dailyAbout": "Fewest tries; ties go to the fastest",
+    "weeklyAbout": "Best classic game of the week",
+    "infiniteAbout": "Most solved in one endless run this week; ties go to fewer hints",
+    "week": "{{from}} to {{to}}",
+    "error": "Couldn't load the leaderboard.",
+    "empty": "Nobody is on this leaderboard yet.",
+    "hints_one": "{{count}} hint",
+    "hints_other": "{{count}} hints",
+    "joinAnonymous": "To show up on the leaderboard, sign in with Google and pick a name.",
+    "joinUsername": "To show up on the leaderboard, pick a name.",
+    "joinLink": "Go to profile"
   }
 }

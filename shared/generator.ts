@@ -322,3 +322,8 @@ export function dailyLevel(date: string): Level {
 export function dailyRng(date: string): Rng {
   return mulberry32(seedFromString(`funcle:${date}`));
 }
+
+/** Função do desafio do dia: a mesma para todos, sem repetir os desafios recentes. */
+export function generateDaily(date: string, recent: Iterable<string> = []): GeneratedFunction {
+  return generateFunction(dailyLevel(date), dailyRng(date), { recent });
+}

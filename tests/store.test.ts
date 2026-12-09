@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it } from 'vitest';
-import { HINT_COSTS, generateFunction, mulberry32 } from '../shared/index.ts';
+import { HINT_COSTS, generateDaily, generateFunction, mulberry32 } from '../shared/index.ts';
 import { localApi } from '../src/game/api.ts';
 import { totalPoints, totalSolved, useGame } from '../src/game/store.ts';
 
@@ -199,5 +199,56 @@ describe('infinito', () => {
     expect(game().finished).toBe(true);
     expect(game().history).toHaveLength(4);
     expect(totalSolved(game())).toBe(1);
+  });
+});
+
+describe('desafio do dia', () => {
+  const DATE = '2026-12-09';
+  const answer = () => generateDaily(DATE).expression;
+  const dailyApi = () => localApi(SEED, () => DATE);
+
+  it('uma rodada, 6 tentativas, a função do dia', async () => {
+    game().setApi(dailyApi());
+    await game().start('daily');
+    const r = game().current!;
+    expect(r.mode).toBe('daily');
+    expect(r.totalRounds).toBe(1);
+    expect(r.maxAttempts).toBe(6);
+    expect(r.dailyDate).toBe(DATE);
+    expect(r).not.toHaveProperty('expression');
+    await game().submit(answer());
+    expect(game().current?.status).toBe('solved');
+  });
+
+  it('não tem dicas', async () => {
+    game().setApi(dailyApi());
+    await game().start('daily');
+    await game().hint('f0');
+    expect(game().current?.hints).toHaveLength(0);
+    expect(game().feedback).toEqual({ kind: 'server', code: 'hints_not_allowed' });
+  });
+
+  it('acerto vai para o resultado com as tentativas da grade', async () => {
+    game().setApi(dailyApi());
+    await game().start('daily');
+    await game().submit('x + 100');
+    await game().submit(answer());
+    await game().next();
+    expect(game().finished).toBe(true);
+    const [done] = game().history;
+    expect(done?.history.map((a) => a.correct)).toEqual([false, true]);
+    expect(done?.expression).toBe(answer());
+    expect(done?.dailyDate).toBe(DATE);
+  });
+
+  it('voltar depois de jogar mostra o resultado, sem rodada nova', async () => {
+    const api = dailyApi();
+    game().setApi(api);
+    await game().start('daily');
+    await game().skip();
+    await game().start('daily');
+    expect(game().finished).toBe(true);
+    expect(game().history[0]?.status).toBe('skipped');
+    expect(game().history[0]?.expression).toBe(answer());
   });
 });

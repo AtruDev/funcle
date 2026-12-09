@@ -2,8 +2,8 @@ import type { Level } from './generator.ts';
 import type { Rng } from './prng.ts';
 
 /** Modos que o servidor já sabe jogar. */
-export type Mode = 'classic' | 'infinite';
-export const MODES: readonly Mode[] = ['classic', 'infinite'];
+export type Mode = 'classic' | 'infinite' | 'daily';
+export const MODES: readonly Mode[] = ['classic', 'infinite', 'daily'];
 export const isMode = (s: unknown): s is Mode =>
   typeof s === 'string' && (MODES as readonly string[]).includes(s);
 
@@ -27,10 +27,18 @@ export const INFINITE_LIVES = 3;
 /** Tentativas por rodada no infinito. */
 export const INFINITE_MAX_ATTEMPTS = 6;
 
+/** Tentativas do desafio do dia. */
+export const DAILY_MAX_ATTEMPTS = 6;
+
 /** Tentativas por rodada em cada modo. */
 export function maxAttempts(mode: Mode): number {
-  return mode === 'infinite' ? INFINITE_MAX_ATTEMPTS : MAX_ATTEMPTS_PER_ROUND;
+  if (mode === 'infinite') return INFINITE_MAX_ATTEMPTS;
+  if (mode === 'daily') return DAILY_MAX_ATTEMPTS;
+  return MAX_ATTEMPTS_PER_ROUND;
 }
+
+/** No diário não há dicas: o ranking compara só tentativas e tempo. */
+export const hintsAllowed = (mode: Mode): boolean => mode !== 'daily';
 
 /**
  * Nível da próxima rodada do infinito, pelos acertos até agora:

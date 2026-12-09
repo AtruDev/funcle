@@ -3,7 +3,10 @@ import {
   HINT_COSTS,
   checkGuess,
   computeHint,
+  dailyDate,
+  generateDaily,
   generateFunction,
+  hintsAllowed,
   infiniteLevel,
   livesLeft,
   maxAttempts,
@@ -49,6 +52,10 @@ export type RoundInfo = {
   solved: number;
   lives: number;
   samples: Sample[];
+  /** Data do desafio (só no diário). */
+  dailyDate?: string;
+  /** Resposta, quando a rodada já chega encerrada (diário jogado hoje). */
+  expression?: string;
 };
 
 export type SubmitResult = {
@@ -122,7 +129,7 @@ export function serverApi(client: SupabaseClient): GameApi {
 
 type LocalRound = RoundInfo & { expression: string; family: Family; kinds: HintKind[] };
 
-export function localApi(seed = randomSeed()): GameApi {
+export function localApi(seed = randomSeed(), today: () => string = dailyDate): GameApi {
   const rng = mulberry32(seed);
   const games = new Map<string, LocalRound[]>();
   const rounds = new Map<string, LocalRound>();
@@ -156,8 +163,46 @@ export function localApi(seed = randomSeed()): GameApi {
     return r;
   };
 
+  /** Diário local: uma rodada por data, a mesma função do servidor. */
+  const dailies = new Map<string, LocalRound>();
+  const startDaily = (date: string): RoundInfo => {
+    const existing = dailies.get(date);
+    if (existing) {
+      const info = view(existing);
+      return existing.status === 'playing' ? info : { ...info, expression: existing.expression };
+    }
+    const fn = generateDaily(date);
+    const round: LocalRound = {
+      roundId: `local-round-${++counter}`,
+      gameId: `local-game-${++counter}`,
+      mode: 'daily',
+      roundIndex: 0,
+      totalRounds: 1,
+      maxAttempts: maxAttempts('daily'),
+      level: fn.level,
+      status: 'playing',
+      attempts: 0,
+      points: 0,
+      hintCost: 0,
+      hints: [],
+      history: [],
+      gamePoints: 0,
+      solved: 0,
+      lives: 0,
+      samples: fn.samples,
+      dailyDate: date,
+      expression: fn.expression,
+      family: fn.family,
+      kinds: [],
+    };
+    dailies.set(date, round);
+    rounds.set(round.roundId, round);
+    return view(round);
+  };
+
   return {
     async startRound(mode, gameId) {
+      if (mode === 'daily') return startDaily(today());
       const id = gameId ?? `local-game-${++counter}`;
       const list = games.get(id) ?? [];
       if (gameId && list.length === 0) throw new ApiError('game_not_found', 404);
@@ -224,6 +269,7 @@ export function localApi(seed = randomSeed()): GameApi {
 
     async useHint(roundId, kind) {
       const r = playing(roundId);
+      if (!hintsAllowed(r.mode)) throw new ApiError('hints_not_allowed', 409);
       const hint = computeHint(kind, r.expression, r.family);
       if (!r.kinds.includes(kind)) {
         r.kinds.push(kind);

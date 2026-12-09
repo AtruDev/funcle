@@ -4,7 +4,13 @@
  *
  * POST { roundId: string, hint: 'f0' | 'roots' | 'family' }
  */
-import { HINT_COSTS, computeHint, isHintKind } from '../_shared/game/index.ts';
+import {
+  HINT_COSTS,
+  computeHint,
+  hintsAllowed,
+  isHintKind,
+  isMode,
+} from '../_shared/game/index.ts';
 import { adminClient, fail, json, readJson, requireUser, serve } from '../_shared/http.ts';
 import { UUID, loadRound, type RoundRow } from '../_shared/rounds.ts';
 
@@ -24,6 +30,8 @@ serve(async (req) => {
   if (!loaded) return fail('round_not_found', 404);
   const { round, secret } = loaded;
   if (round.status !== 'playing') return fail('round_finished', 409);
+  // diário: o ranking compara só tentativas e tempo
+  if (!isMode(round.mode) || !hintsAllowed(round.mode)) return fail('hints_not_allowed', 409);
   // rodadas criadas antes da Fase 3 não guardaram a família: não cobra por uma dica vazia
   if (kind === 'family' && secret.family === null) return fail('hint_unavailable', 409);
 
