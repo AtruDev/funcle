@@ -238,9 +238,9 @@ A fase 3 é o ponto de decisão: se 5 pessoas jogam sem precisar de explicação
 
 ### Fase 0 · Fundação
 
-- [ ] Criar o repositório e o projeto Vite + React + TypeScript
-- [ ] Configurar ESLint, Prettier, Vitest e i18n (português e inglês)
-- [ ] Criar o projeto no Supabase e instalar a CLI
+- [x] Criar o repositório e o projeto Vite + React + TypeScript
+- [x] Configurar ESLint, Prettier, Vitest e i18n (português e inglês)
+- [x] Criar o projeto no Supabase e instalar a CLI
 - [ ] Ligar o repositório à Vercel e publicar a página vazia
 
 ### Fase 1 · Núcleo local
