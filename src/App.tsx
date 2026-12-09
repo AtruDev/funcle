@@ -1,9 +1,33 @@
+import { Suspense, lazy, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { LANGUAGES, type Language } from './i18n';
 
+// carregado sob demanda: traz o mathjs, que a página inicial não precisa
+const GraphDemo = lazy(() =>
+  import('./graph/GraphDemo.tsx').then((m) => ({ default: m.GraphDemo })),
+);
+
+function useHash() {
+  const [hash, setHash] = useState(() => window.location.hash);
+  useEffect(() => {
+    const onChange = () => setHash(window.location.hash);
+    window.addEventListener('hashchange', onChange);
+    return () => window.removeEventListener('hashchange', onChange);
+  }, []);
+  return hash;
+}
+
 export default function App() {
   const { t, i18n } = useTranslation();
+  const hash = useHash();
   const current = (i18n.resolvedLanguage ?? 'pt') as Language;
+
+  if (hash === '#grafico')
+    return (
+      <Suspense fallback={null}>
+        <GraphDemo />
+      </Suspense>
+    );
 
   return (
     <main className="home">

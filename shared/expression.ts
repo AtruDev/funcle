@@ -1,4 +1,7 @@
-import { parse, type MathNode } from 'mathjs';
+import { create, parseDependencies, type MathNode } from 'mathjs';
+
+// Só o parser: o resto do mathjs não entra no bundle do navegador.
+const { parse } = create({ parseDependencies: parseDependencies! });
 
 /** Função real de uma variável. Devolve NaN fora do domínio. */
 export type RealFn = (x: number) => number;
