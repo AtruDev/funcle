@@ -1,3 +1,4 @@
-// Código compartilhado entre o navegador e as edge functions:
-// gerador de funções, validador e PRNG (Fase 1).
-export const WINDOW = { min: -6, max: 6 } as const;
+// Código compartilhado entre o navegador (preview) e as edge functions (juiz).
+export * from './window.ts';
+export * from './expression.ts';
+export * from './validate.ts';

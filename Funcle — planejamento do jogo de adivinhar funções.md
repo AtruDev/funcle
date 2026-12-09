@@ -92,7 +92,7 @@ O palpite está certo quando dá os mesmos valores do alvo em 401 pontos da jane
 
 1. Normalizar: vírgula vira ponto, `sen` vira `sin`, `tg` vira `tan`, `ln` vira `log` (no mathjs, `log` é o logaritmo natural), `raiz` e `√` viram `sqrt`. O mathjs já entende multiplicação implícita (`2x`, `3(x+1)`), então só se insere parêntese quando falta, como em `sen x` → `sin(x)`.
 2. Ler com `math.parse` (mathjs) e percorrer a árvore com uma lista branca: só `x`, números, `pi`, `e`, os operadores + − \* / ^ e as funções permitidas. Qualquer outro nó é recusado.
-3. Compilar e avaliar em 401 pontos, com x = (i − 200) × 3 / 100 para i de 0 a 400. A conta parte de inteiros, então x = 0 sai exato.
+3. Compilar a árvore numa função JS própria, com `Math.*` (não com `math.compile`), e avaliar em 401 pontos, com x = (i − 200) × 3 / 100 para i de 0 a 400. A conta parte de inteiros, então x = 0 sai exato. Com `Math.*`, raiz e log de negativo já dão `NaN` em vez de número complexo.
 4. Tratar como indefinido todo resultado complexo (`sqrt(-1)`, `(-8)^(1/3)`), `NaN`, infinito ou com valor absoluto acima de 1.000.000 (corte das assíntotas).
 5. Comparar cada ponto em que o alvo é definido: |palpite − alvo| ≤ 0,000001 + 0,0001 × |alvo|.
 6. Exigir o mesmo domínio: onde o alvo é indefinido, o palpite também tem que ser.
@@ -245,8 +245,8 @@ A fase 3 é o ponto de decisão: se 5 pessoas jogam sem precisar de explicação
 
 ### Fase 1 · Núcleo local
 
-- [ ] Validador: normalização, parse com lista branca, amostragem, domínio e proximidade
-- [ ] Testes com todos os casos difíceis da seção de validação
+- [x] Validador: normalização, parse com lista branca, amostragem, domínio e proximidade
+- [x] Testes com todos os casos difíceis da seção de validação
 - [ ] PRNG com semente e gerador dos níveis 1 a 3, com filtro de jogabilidade
 - [ ] Canvas: grade, eixos, alvo, palpite e trecho que coincide
 - [ ] Tela de jogo com preview ao vivo, teclado na tela e 5 rodadas locais
