@@ -74,6 +74,7 @@ body {
   display: flex;
   flex-direction: column;
   padding: 16px;
+  gap: 24px;
 }
 
 .home__top {
@@ -99,7 +100,7 @@ body {
 }
 
 .home__hero {
-  flex: 1;
+  margin-top: auto;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -190,7 +191,7 @@ body {
   padding: 12px 16px 16px;
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 8px;
 }
 
 .game__top {
@@ -414,7 +415,12 @@ body {
 
 /* o gráfico encolhe em telas baixas para o teclado caber sem rolar */
 .game .graph {
-  max-width: max(260px, min(560px, calc(100dvh - 470px)));
+  max-width: max(220px, min(560px, calc(100dvh - 490px)));
+}
+
+/* painel do jogo: no celular os filhos entram direto na coluna da tela */
+.game__panel {
+  display: contents;
 }
 
 /* telas largas: gráfico à esquerda, campo e teclado à direita */
@@ -424,12 +430,9 @@ body {
     display: grid;
     grid-template-columns: minmax(0, 1fr) 380px;
     column-gap: 24px;
-    align-content: start;
+    row-gap: 12px;
+    align-items: start;
     padding-top: 24px;
-  }
-
-  .game > * {
-    grid-column: 2;
   }
 
   .game > .game__top {
@@ -438,9 +441,204 @@ body {
 
   .game > .graph {
     grid-column: 1;
-    grid-row: 2 / span 6;
     max-width: min(560px, calc(100dvh - 100px));
   }
+
+  .game__panel {
+    grid-column: 2;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+}
+
+/* linha abaixo do campo: à esquerda o erro, o retorno do Testar ou a leitura em KaTeX;
+   à direita tentativas, proximidade e quanto a rodada vale */
+.game__line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 12px;
+  min-height: 1.6em;
+}
+
+.game__read {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.game__tex {
+  margin: 0;
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  overflow-x: auto;
+  color: var(--fg);
+}
+
+.game__tex-label {
+  color: var(--muted);
+  font-size: 0.875rem;
+  white-space: nowrap;
+}
+
+.game__tex .katex {
+  font-size: 1.05em;
+}
+
+.game__info {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-left: auto;
+  color: var(--muted);
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.game__lives {
+  color: var(--error);
+  letter-spacing: 2px;
+}
+
+/* medidor de proximidade */
+.meter {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.meter__track {
+  width: 88px;
+  height: 8px;
+  border-radius: 4px;
+  background: var(--key);
+  overflow: hidden;
+}
+
+.meter__fill {
+  display: block;
+  height: 100%;
+  border-radius: 4px;
+  background: var(--match);
+  transition: width 0.3s ease;
+}
+
+.meter__value {
+  min-width: 3ch;
+  color: var(--fg);
+  font-weight: 600;
+}
+
+/* dicas */
+.hints {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+}
+
+.hints__item {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0 6px;
+  min-height: 36px;
+  padding: 4px 6px;
+  border: 1px dashed var(--border);
+  border-radius: 8px;
+  background: transparent;
+  color: var(--fg);
+  font: inherit;
+  font-size: 0.875rem;
+  line-height: 1.2;
+  text-align: center;
+  cursor: pointer;
+}
+
+button.hints__item:hover:not(:disabled) {
+  border-color: var(--primary);
+}
+
+.hints__item:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.hints__item--used {
+  border-style: solid;
+  border-color: var(--target);
+  cursor: default;
+}
+
+.hints__name {
+  font-weight: 600;
+}
+
+.hints__cost {
+  color: var(--muted);
+  font-size: 0.8125rem;
+}
+
+.hints__value {
+  font-size: 0.8125rem;
+  overflow-wrap: anywhere;
+}
+
+/* histórico de tentativas */
+.tries__title {
+  margin: 4px 0 6px;
+  color: var(--muted);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.tries__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.tries__item {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 6px 10px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--fg);
+  font: inherit;
+  font-size: 0.9375rem;
+  text-align: left;
+  cursor: pointer;
+}
+
+.tries__item:disabled {
+  cursor: default;
+}
+
+.tries__item code {
+  overflow-wrap: anywhere;
+}
+
+.tries__item span {
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.tries__item--ok {
+  border-color: var(--ok);
+}
+
+.tries__item--ok span {
+  color: var(--ok);
+  font-weight: 700;
 }
 
 /* carregando / erro na tela de jogo */
@@ -507,4 +705,116 @@ body {
 
 .profile__form .btn {
   margin-top: 6px;
+}
+
+/* modos na tela inicial */
+.modes {
+  width: 100%;
+  max-width: 420px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.modes__item {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 14px 16px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface);
+  color: var(--fg);
+  text-decoration: none;
+}
+
+.modes__item--primary {
+  border-color: var(--primary);
+  border-width: 2px;
+}
+
+a.modes__item:hover {
+  border-color: var(--primary);
+}
+
+.modes__item--soon {
+  opacity: 0.55;
+}
+
+.modes__name {
+  font-size: 1.125rem;
+  font-weight: 700;
+}
+
+.modes__text {
+  color: var(--muted);
+  font-size: 0.9375rem;
+}
+
+.home__link {
+  display: block;
+  margin: 0 auto auto;
+  color: var(--primary);
+  text-align: center;
+}
+
+/* como jogar */
+.howto {
+  max-width: 560px;
+  margin: 0 auto;
+  padding: 16px 16px 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  line-height: 1.5;
+}
+
+.howto h1 {
+  margin: 8px 0 0;
+}
+
+.howto h2 {
+  margin: 12px 0 0;
+  font-size: 1.125rem;
+}
+
+.howto p,
+.howto ol,
+.howto ul {
+  margin: 0;
+}
+
+.howto__steps,
+.howto__list {
+  padding-left: 1.25em;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.howto__syntax {
+  border-collapse: collapse;
+}
+
+.howto__syntax td {
+  padding: 6px 12px 6px 0;
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+}
+
+.howto__syntax code {
+  white-space: pre;
+}
+
+.howto .btn {
+  margin-top: 16px;
+  align-self: center;
+}
+
+.result__shared {
+  margin: 0;
+  min-height: 1.4em;
+  color: var(--muted);
+  text-align: center;
 }

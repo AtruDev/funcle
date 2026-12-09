@@ -6,7 +6,9 @@
     "play": "Jogar",
     "how": "Veja o gráfico, digite f(x) e ajuste até as curvas coincidirem.",
     "profile": "Perfil",
-    "signIn": "Entrar com Google"
+    "signIn": "Entrar com Google",
+    "modes": "Modos de jogo",
+    "howToPlay": "Como jogar"
   },
   "language": {
     "label": "Idioma",
@@ -26,7 +28,7 @@
     "next": "Próxima rodada",
     "seeResult": "Ver resultado",
     "correct": "Acertou! +{{points}} pontos",
-    "wrong": "Ainda não: {{proximity}}% dos pontos estão perto.",
+    "wrong": "Ainda não.",
     "skipped": "Rodada pulada.",
     "failed": "Acabaram as tentativas.",
     "answer": "Resposta:",
@@ -34,7 +36,23 @@
     "attempts_other": "{{count}} tentativas",
     "keyboard": "Teclado matemático",
     "loading": "Carregando…",
-    "retry": "Tentar de novo"
+    "retry": "Tentar de novo",
+    "solved_one": "{{count}} acerto",
+    "solved_other": "{{count}} acertos",
+    "lives_one": "{{count}} vida",
+    "lives_other": "{{count}} vidas",
+    "attemptsOf_one": "{{count}} de {{max}} tentativas",
+    "attemptsOf_other": "{{count}} de {{max}} tentativas",
+    "worth": "valendo {{points}}",
+    "proximity": "Proximidade da última tentativa",
+    "proximityHint": "Porcentagem dos pontos em que o palpite fica a menos de 0,1 do alvo",
+    "readAs": "Lido como",
+    "history": "Tentativas",
+    "reuse": "Usar de novo",
+    "solved_zero": "0 acertos",
+    "attempts_zero": "0 tentativas",
+    "attemptsOf_zero": "0 de {{max}} tentativas",
+    "lives_zero": "sem vidas"
   },
   "keys": {
     "left": "Mover o cursor para a esquerda",
@@ -56,7 +74,15 @@
     "failed": "sem acerto",
     "playing": "—",
     "playAgain": "Jogar de novo",
-    "home": "Início"
+    "home": "Início",
+    "titleInfinite": "Fim do infinito",
+    "solved_one": "{{count}} função acertada",
+    "solved_other": "{{count}} funções acertadas",
+    "hints": "dicas −{{cost}}",
+    "share": "Compartilhar",
+    "copied": "Resultado copiado.",
+    "shareError": "Não foi possível copiar.",
+    "solved_zero": "Nenhuma função acertada"
   },
   "server": {
     "network": "Sem conexão com o servidor. Tente de novo.",
@@ -68,7 +94,9 @@
     "round_not_found": "Rodada não encontrada.",
     "game_not_found": "Partida não encontrada.",
     "game_over": "Essa partida já terminou.",
-    "invalid_expression": "O servidor não entendeu a expressão."
+    "invalid_expression": "O servidor não entendeu a expressão.",
+    "hint_unavailable": "Essa dica não está disponível nesta rodada.",
+    "mode_not_available": "Esse modo ainda não está disponível."
   },
   "profile": {
     "title": "Perfil",
@@ -87,5 +115,58 @@
       "anonymous": "Entre com Google para escolher um nome.",
       "error": "Não foi possível salvar. Tente de novo."
     }
+  },
+  "modes": {
+    "classic": "Clássico",
+    "classicText": "5 rodadas, do nível 1 ao 5. Vale até 500 pontos.",
+    "infinite": "Infinito",
+    "infiniteText": "Rodadas sem fim e 3 vidas. Pular ou errar 6 vezes custa uma vida.",
+    "daily": "Desafio do dia",
+    "soon": "Em breve"
+  },
+  "hints": {
+    "label": "Dicas",
+    "f0": "f(0)",
+    "roots": "Raízes",
+    "family": "Família",
+    "undefined": "f(0) não existe",
+    "noRoots": "nenhuma na janela"
+  },
+  "families": {
+    "line": "reta",
+    "parabola": "parábola",
+    "abs": "módulo",
+    "sqrt": "raiz quadrada",
+    "cubic": "cúbica",
+    "exp2": "exponencial (2^x)",
+    "exp": "exponencial (e^x)",
+    "ln": "logaritmo (ln)",
+    "reciprocal": "hipérbole (1/x)",
+    "sin": "seno",
+    "cos": "cosseno",
+    "polySin": "polinômio + seno",
+    "polyCos": "polinômio + cosseno"
+  },
+  "howto": {
+    "title": "Como jogar",
+    "step1": "Aparece o gráfico de uma função escondida, em azul.",
+    "step2": "Digite f(x). Seu palpite aparece tracejado em laranja; onde ele coincide com o alvo, fica verde.",
+    "step3": "Toque em Testar. Se errar, o medidor mostra quanto chegou perto; ajuste e tente de novo.",
+    "scoring": "Pontos",
+    "scoringText": "Cada rodada vale 100 pontos. Cada tentativa a mais tira 20, e as dicas descontam o custo delas. Quem acerta ganha pelo menos 20.",
+    "modes": "Modos",
+    "hints": "Dicas",
+    "hintF0": "f(0) (−10): o valor da função em x = 0.",
+    "hintRoots": "Raízes (−15): marca no gráfico onde a função vale zero.",
+    "hintFamily": "Família (−25): diz o tipo da função (parábola, seno…).",
+    "syntax": "O que dá para digitar",
+    "syntaxProduct": "multiplicação sem o sinal",
+    "syntaxPower": "potência",
+    "syntaxTrig": "trigonométricas (sin e tan também valem)",
+    "syntaxSqrt": "raiz quadrada",
+    "syntaxAbs": "módulo",
+    "syntaxLog": "logaritmo natural e exponencial",
+    "syntaxConst": "constantes (pi também vale)",
+    "syntaxDecimal": "decimais com vírgula ou ponto"
   }
 }

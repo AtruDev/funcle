@@ -5,3 +5,4 @@ export * from './validate.ts';
 export * from './prng.ts';
 export * from './generator.ts';
 export * from './scoring.ts';
+export * from './hints.ts';

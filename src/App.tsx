@@ -1,6 +1,7 @@
 import { Suspense, lazy, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ProfileScreen } from './account/ProfileScreen.tsx';
+import { HowToPlay } from './HowToPlay.tsx';
 import { LANGUAGES, type Language } from './i18n';
 import { useAuth } from './lib/auth.ts';
 
@@ -33,11 +34,19 @@ export default function App() {
   }, [init]);
 
   if (hash === '#perfil') return <ProfileScreen />;
+  if (hash === '#como-jogar') return <HowToPlay />;
 
-  if (hash === '#jogar') {
+  // #jogar ficou do começo do projeto: vale como clássico
+  const mode =
+    hash === '#infinito'
+      ? 'infinite'
+      : hash === '#classico' || hash === '#jogar'
+        ? 'classic'
+        : null;
+  if (mode) {
     return (
       <Suspense fallback={null}>
-        <GameScreen />
+        <GameScreen mode={mode} />
       </Suspense>
     );
   }
@@ -73,10 +82,26 @@ export default function App() {
         <h1>Funcle</h1>
         <p className="home__tagline">{t('app.tagline')}</p>
         <p className="home__how">{t('home.how')}</p>
-        <a href="#jogar" className="btn btn--primary btn--big">
-          {t('home.play')}
-        </a>
       </section>
+
+      <nav className="modes" aria-label={t('home.modes')}>
+        <a href="#classico" className="modes__item modes__item--primary">
+          <span className="modes__name">{t('modes.classic')}</span>
+          <span className="modes__text">{t('modes.classicText')}</span>
+        </a>
+        <a href="#infinito" className="modes__item">
+          <span className="modes__name">{t('modes.infinite')}</span>
+          <span className="modes__text">{t('modes.infiniteText')}</span>
+        </a>
+        <span className="modes__item modes__item--soon" aria-disabled="true">
+          <span className="modes__name">{t('modes.daily')}</span>
+          <span className="modes__text">{t('modes.soon')}</span>
+        </span>
+      </nav>
+
+      <a href="#como-jogar" className="home__link">
+        {t('home.howToPlay')}
+      </a>
     </main>
   );
 }

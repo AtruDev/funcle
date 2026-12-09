@@ -261,11 +261,11 @@ A fase 3 é o ponto de decisão: se 5 pessoas jogam sem precisar de explicação
 
 ### Fase 3 · Jogo completo
 
-- [ ] Níveis 4 a 6
-- [ ] Dicas com custo, medidor de proximidade e histórico de tentativas
-- [ ] Modos clássico e infinito
-- [ ] Telas de início, resultado e como jogar
-- [ ] KaTeX abaixo do campo e ajustes do teclado no celular
+- [x] Níveis 4 a 6
+- [x] Dicas com custo, medidor de proximidade e histórico de tentativas
+- [x] Modos clássico e infinito
+- [x] Telas de início, resultado e como jogar
+- [x] KaTeX abaixo do campo e ajustes do teclado no celular
 - [ ] Teste com 5 pessoas, anotando onde elas travam
 
 ### Fase 4 · Diário e ranking

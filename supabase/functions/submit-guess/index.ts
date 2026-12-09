@@ -6,8 +6,9 @@
  * POST { roundId: string, skip: true }      pula a rodada
  */
 import {
-  MAX_ATTEMPTS_PER_ROUND,
   checkGuess,
+  isMode,
+  maxAttempts,
   roundPoints,
   sampleExpression,
 } from '../_shared/game/index.ts';
@@ -53,7 +54,9 @@ serve(async (req) => {
 
   const loaded = await loadRound(admin, body.roundId, user.id);
   if (!loaded) return fail('round_not_found', 404);
-  const { round, expression } = loaded;
+  const { round, secret } = loaded;
+  const expression = secret.expression;
+  if (!isMode(round.mode)) return fail('mode_not_available');
   if (round.status !== 'playing') return fail('round_finished', 409);
 
   if (body.skip === true) {
@@ -84,8 +87,9 @@ serve(async (req) => {
     p_correct: check.correct,
     p_proximity: check.proximity,
     p_expected_attempts: round.attempts,
+    p_expected_hint_cost: round.hint_cost,
     p_points_if_correct: roundPoints(round.attempts + 1, round.hint_cost),
-    p_max_attempts: MAX_ATTEMPTS_PER_ROUND,
+    p_max_attempts: maxAttempts(round.mode),
   });
   if (error) {
     const known = dbError(error.message);

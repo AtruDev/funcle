@@ -6,7 +6,9 @@
     "play": "Play",
     "how": "Look at the graph, type f(x) and adjust until the curves match.",
     "profile": "Profile",
-    "signIn": "Sign in with Google"
+    "signIn": "Sign in with Google",
+    "modes": "Game modes",
+    "howToPlay": "How to play"
   },
   "language": {
     "label": "Language",
@@ -26,7 +28,7 @@
     "next": "Next round",
     "seeResult": "See result",
     "correct": "Correct! +{{points}} points",
-    "wrong": "Not yet: {{proximity}}% of the points are close.",
+    "wrong": "Not yet.",
     "skipped": "Round skipped.",
     "failed": "Out of attempts.",
     "answer": "Answer:",
@@ -34,7 +36,23 @@
     "attempts_other": "{{count}} attempts",
     "keyboard": "Math keypad",
     "loading": "Loading…",
-    "retry": "Try again"
+    "retry": "Try again",
+    "solved_one": "{{count}} solved",
+    "solved_other": "{{count}} solved",
+    "lives_one": "{{count}} life",
+    "lives_other": "{{count}} lives",
+    "attemptsOf_one": "{{count}} of {{max}} tries",
+    "attemptsOf_other": "{{count}} of {{max}} tries",
+    "worth": "worth {{points}}",
+    "proximity": "Closeness of the last try",
+    "proximityHint": "Share of points where your guess is within 0.1 of the target",
+    "readAs": "Read as",
+    "history": "Tries",
+    "reuse": "Use again",
+    "solved_zero": "0 solved",
+    "attempts_zero": "0 tries",
+    "attemptsOf_zero": "0 of {{max}} tries",
+    "lives_zero": "no lives"
   },
   "keys": {
     "left": "Move cursor left",
@@ -56,7 +74,15 @@
     "failed": "not solved",
     "playing": "—",
     "playAgain": "Play again",
-    "home": "Home"
+    "home": "Home",
+    "titleInfinite": "Endless run over",
+    "solved_one": "{{count}} function solved",
+    "solved_other": "{{count}} functions solved",
+    "hints": "hints −{{cost}}",
+    "share": "Share",
+    "copied": "Result copied.",
+    "shareError": "Could not copy.",
+    "solved_zero": "No functions solved"
   },
   "server": {
     "network": "Can't reach the server. Try again.",
@@ -68,7 +94,9 @@
     "round_not_found": "Round not found.",
     "game_not_found": "Game not found.",
     "game_over": "This game is already over.",
-    "invalid_expression": "The server couldn't read the expression."
+    "invalid_expression": "The server couldn't read the expression.",
+    "hint_unavailable": "This hint is not available for this round.",
+    "mode_not_available": "This mode is not available yet."
   },
   "profile": {
     "title": "Profile",
@@ -87,5 +115,58 @@
       "anonymous": "Sign in with Google to pick a name.",
       "error": "Couldn't save. Try again."
     }
+  },
+  "modes": {
+    "classic": "Classic",
+    "classicText": "5 rounds, from level 1 to 5. Worth up to 500 points.",
+    "infinite": "Endless",
+    "infiniteText": "Endless rounds and 3 lives. Skipping or missing 6 times costs a life.",
+    "daily": "Daily challenge",
+    "soon": "Coming soon"
+  },
+  "hints": {
+    "label": "Hints",
+    "f0": "f(0)",
+    "roots": "Roots",
+    "family": "Family",
+    "undefined": "f(0) is undefined",
+    "noRoots": "none in view"
+  },
+  "families": {
+    "line": "line",
+    "parabola": "parabola",
+    "abs": "absolute value",
+    "sqrt": "square root",
+    "cubic": "cubic",
+    "exp2": "exponential (2^x)",
+    "exp": "exponential (e^x)",
+    "ln": "logarithm (ln)",
+    "reciprocal": "hyperbola (1/x)",
+    "sin": "sine",
+    "cos": "cosine",
+    "polySin": "polynomial + sine",
+    "polyCos": "polynomial + cosine"
+  },
+  "howto": {
+    "title": "How to play",
+    "step1": "You see the graph of a hidden function, in blue.",
+    "step2": "Type f(x). Your guess is drawn dashed in orange; where it matches the target, it turns green.",
+    "step3": "Tap Test. If you miss, the meter shows how close you got; adjust and try again.",
+    "scoring": "Points",
+    "scoringText": "Each round is worth 100 points. Each extra try takes 20, and hints take their cost. A solved round is worth at least 20.",
+    "modes": "Modes",
+    "hints": "Hints",
+    "hintF0": "f(0) (−10): the value of the function at x = 0.",
+    "hintRoots": "Roots (−15): marks where the function is zero.",
+    "hintFamily": "Family (−25): tells the kind of function (parabola, sine…).",
+    "syntax": "What you can type",
+    "syntaxProduct": "multiplication without the sign",
+    "syntaxPower": "power",
+    "syntaxTrig": "trig functions (sen and tg also work)",
+    "syntaxSqrt": "square root",
+    "syntaxAbs": "absolute value",
+    "syntaxLog": "natural log and exponential",
+    "syntaxConst": "constants (pi also works)",
+    "syntaxDecimal": "decimals with a point or a comma"
   }
 }

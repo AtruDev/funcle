@@ -19,3 +19,9 @@ export function displayExpression(expression: string, lang: 'pt' | 'en'): string
   }
   return s;
 }
+
+/** Número das dicas: até 3 casas, sinal de menos tipográfico, vírgula em português. */
+export function displayNumber(value: number, lang: 'pt' | 'en'): string {
+  const s = String(Math.round(value * 1000) / 1000 || 0).replace('-', '−');
+  return lang === 'pt' ? s.replace('.', ',') : s;
+}

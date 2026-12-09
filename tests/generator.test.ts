@@ -6,6 +6,7 @@ import {
   compileExpression,
   dailyLevel,
   dailyRng,
+  evaluateParams,
   generateFunction,
   mulberry32,
   seedFromString,
@@ -16,18 +17,7 @@ import {
   type Params,
 } from '../shared/index.ts';
 
-/** Valor de a·g(x − c) + d calculado direto, sem passar pela expressão. */
-function direct(family: Family, { a, c, d }: Params, x: number): number {
-  const u = x - c;
-  const g: Record<Family, number> = {
-    line: u,
-    parabola: u * u,
-    cubic: u * u * u,
-    abs: Math.abs(u),
-    sqrt: Math.sqrt(u),
-  };
-  return a * g[family] + d;
-}
+const direct = evaluateParams;
 
 function many(level: Level, count: number, seed = 1): GeneratedFunction[] {
   const rng = mulberry32(seed);
@@ -75,6 +65,16 @@ describe('expressão canônica', () => {
     ['abs', { a: 1, c: -1, d: -2 }, 'abs(x + 1) - 2'],
     ['sqrt', { a: -2, c: 3, d: 1 }, '-2sqrt(x - 3) + 1'],
     ['cubic', { a: 0.5, c: 0, d: 0 }, '0.5x^3'],
+    ['exp2', { a: 2, c: 1, d: -3 }, '2 * 2^(x - 1) - 3'],
+    ['exp2', { a: -1, c: 0, d: 0 }, '-2^x'],
+    ['exp', { a: 0.5, c: -1, d: 2 }, '0.5e^(x + 1) + 2'],
+    ['ln', { a: 1, c: 2, d: 0 }, 'log(x - 2)'],
+    ['reciprocal', { a: 1, c: 0, d: 1 }, '1/x + 1'],
+    ['reciprocal', { a: -2, c: -1, d: 0 }, '-2/(x + 1)'],
+    ['sin', { a: 2, b: 1, c: 0, d: 1 }, '2sin(x) + 1'],
+    ['cos', { a: 1, b: 0.5, c: 0, d: -2 }, 'cos(0.5x) - 2'],
+    ['polySin', { a: 1, b: 1, c: 0, d: 0, poly: { coef: 0.25, power: 2 } }, '0.25x^2 + sin(x)'],
+    ['polyCos', { a: -2, b: 2, c: 0, d: 1, poly: { coef: -1, power: 1 } }, '-x - 2cos(2x) + 1'],
   ])('%s %j → %s', (family, params, expected) => {
     expect(toExpression(family, params)).toBe(expected);
   });
@@ -114,7 +114,7 @@ describe.each(LEVELS)('nível %i', (level) => {
 
   it('varia: sorteia muitas funções diferentes', () => {
     const distinct = new Set(generated.map((f) => f.expression));
-    expect(distinct.size).toBeGreaterThan(level === 1 ? 40 : 100);
+    expect(distinct.size).toBeGreaterThan(level === 1 ? 40 : level === 5 ? 60 : 100);
   });
 });
 
@@ -136,6 +136,26 @@ describe('parâmetros por nível', () => {
   it('nível 3: sorteia abs, sqrt e x³', () => {
     const families = new Set(many(3, 300).map((f) => f.family));
     expect(families).toEqual(new Set(['abs', 'sqrt', 'cubic']));
+  });
+
+  it('nível 4: sorteia 2^x, e^x, ln e 1/x', () => {
+    const families = new Set(many(4, 300).map((f) => f.family));
+    expect(families).toEqual(new Set(['exp2', 'exp', 'ln', 'reciprocal']));
+  });
+
+  it('nível 5: seno e cosseno com a de 1 a 3, b em 0,5, 1 e 2, d de −2 a 2', () => {
+    const fs = many(5, 300);
+    expect(new Set(fs.map((f) => f.family))).toEqual(new Set(['sin', 'cos']));
+    expect(new Set(fs.map((f) => f.params.a))).toEqual(new Set([1, 2, 3]));
+    expect(new Set(fs.map((f) => f.params.b))).toEqual(new Set([0.5, 1, 2]));
+    for (const f of fs) expect(Math.abs(f.params.d)).toBeLessThanOrEqual(2);
+  });
+
+  it('nível 6: polinômio mais seno ou cosseno', () => {
+    const fs = many(6, 300);
+    expect(new Set(fs.map((f) => f.family))).toEqual(new Set(['polySin', 'polyCos']));
+    for (const f of fs) expect(f.params.poly?.coef).not.toBe(0);
+    expect(new Set(fs.map((f) => f.params.poly?.power))).toEqual(new Set([1, 2]));
   });
 });
 
