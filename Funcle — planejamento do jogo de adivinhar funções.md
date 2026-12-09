@@ -270,10 +270,10 @@ A fase 3 é o ponto de decisão: se 5 pessoas jogam sem precisar de explicação
 
 ### Fase 4 · Diário e ranking
 
-- [ ] `daily_challenges` criado pelo pg\_cron à meia-noite de Brasília
-- [ ] Views de ranking diário e semanal, mais o ranking do infinito
-- [ ] Tela de ranking
-- [ ] Grade de quadradinhos para compartilhar
+- [x] `daily_challenges` criado pelo pg\_cron à meia-noite de Brasília
+- [x] Ranking diário e semanal, mais o ranking do infinito (funções no banco em vez de views)
+- [x] Tela de ranking
+- [x] Grade de quadradinhos para compartilhar
 
 ### Fase 5 · Lançamento
 
