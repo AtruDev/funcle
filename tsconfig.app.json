@@ -20,5 +20,5 @@
     "noEmit": true,
     "paths": { "@shared/*": ["./shared/*"] }
   },
-  "include": ["src", "shared", "tests"]
+  "include": ["src", "shared"]
 }

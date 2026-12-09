@@ -5,8 +5,9 @@ import { totalPoints, useGame } from './store.ts';
 export function ResultScreen() {
   const { t, i18n } = useTranslation();
   const lang = i18n.resolvedLanguage === 'en' ? 'en' : 'pt';
-  const { rounds, start } = useGame();
-  const total = totalPoints(rounds);
+  const game = useGame();
+  const { history: rounds, start } = game;
+  const total = totalPoints(game);
 
   return (
     <main className="result">
@@ -18,8 +19,8 @@ export function ResultScreen() {
       <ol className="result__list">
         {rounds.map((r, i) => (
           <li key={i} className={`result__item result__item--${r.status}`}>
-            <span className="result__level">{t('game.level', { level: r.fn.level })}</span>
-            <code>{displayExpression(r.fn.expression, lang)}</code>
+            <span className="result__level">{t('game.level', { level: r.level })}</span>
+            <code>{displayExpression(r.expression, lang)}</code>
             <span className="result__points">
               {r.status === 'solved'
                 ? `${t('game.attempts', { count: r.attempts })} · +${r.points}`
@@ -33,7 +34,7 @@ export function ResultScreen() {
         <a href="#" className="btn btn--ghost">
           {t('result.home')}
         </a>
-        <button type="button" className="btn btn--primary" onClick={start}>
+        <button type="button" className="btn btn--primary" onClick={() => void start()}>
           {t('result.playAgain')}
         </button>
       </div>

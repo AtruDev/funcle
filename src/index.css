@@ -79,6 +79,14 @@ body {
 .home__top {
   display: flex;
   justify-content: flex-end;
+  align-items: center;
+  gap: 12px;
+}
+
+.home__account {
+  color: var(--fg);
+  font-weight: 600;
+  text-decoration: none;
 }
 
 .lang select {
@@ -433,4 +441,70 @@ body {
     grid-row: 2 / span 6;
     max-width: min(560px, calc(100dvh - 100px));
   }
+}
+
+/* carregando / erro na tela de jogo */
+.game--message {
+  min-height: 60dvh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+/* perfil */
+.profile {
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.profile h1 {
+  margin: 0;
+}
+
+.profile__card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface);
+}
+
+.profile__card p {
+  margin: 0;
+}
+
+.profile__email {
+  color: var(--muted);
+}
+
+.profile__form {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.profile__form input {
+  min-height: 44px;
+  padding: 0 12px;
+  border: 2px solid var(--border);
+  border-radius: 10px;
+  background: var(--bg);
+  color: var(--fg);
+  font: inherit;
+}
+
+.profile__form small {
+  color: var(--muted);
+}
+
+.profile__form .btn {
+  margin-top: 6px;
 }

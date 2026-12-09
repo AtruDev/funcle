@@ -1,6 +1,8 @@
 import { Suspense, lazy, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { ProfileScreen } from './account/ProfileScreen.tsx';
 import { LANGUAGES, type Language } from './i18n';
+import { useAuth } from './lib/auth.ts';
 
 // carregada sob demanda: traz o mathjs, que a página inicial não precisa
 const GameScreen = lazy(() =>
@@ -21,6 +23,16 @@ export default function App() {
   const { t, i18n } = useTranslation();
   const hash = useHash();
   const current = (i18n.resolvedLanguage ?? 'pt') as Language;
+  const init = useAuth((s) => s.init);
+  const user = useAuth((s) => s.user);
+  const profile = useAuth((s) => s.profile);
+
+  // sessão anônima na primeira visita (ou a sessão salva)
+  useEffect(() => {
+    void init();
+  }, [init]);
+
+  if (hash === '#perfil') return <ProfileScreen />;
 
   if (hash === '#jogar') {
     return (
@@ -33,6 +45,11 @@ export default function App() {
   return (
     <main className="home">
       <header className="home__top">
+        {user && (
+          <a href="#perfil" className="home__account">
+            {user.is_anonymous ? t('home.signIn') : (profile?.username ?? t('home.profile'))}
+          </a>
+        )}
         <label className="lang">
           <span className="sr-only">{t('language.label')}</span>
           <select

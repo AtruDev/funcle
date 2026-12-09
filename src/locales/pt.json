@@ -4,7 +4,9 @@
   },
   "home": {
     "play": "Jogar",
-    "how": "Veja o gráfico, digite f(x) e ajuste até as curvas coincidirem."
+    "how": "Veja o gráfico, digite f(x) e ajuste até as curvas coincidirem.",
+    "profile": "Perfil",
+    "signIn": "Entrar com Google"
   },
   "language": {
     "label": "Idioma",
@@ -30,7 +32,9 @@
     "answer": "Resposta:",
     "attempts_one": "{{count}} tentativa",
     "attempts_other": "{{count}} tentativas",
-    "keyboard": "Teclado matemático"
+    "keyboard": "Teclado matemático",
+    "loading": "Carregando…",
+    "retry": "Tentar de novo"
   },
   "keys": {
     "left": "Mover o cursor para a esquerda",
@@ -53,5 +57,35 @@
     "playing": "—",
     "playAgain": "Jogar de novo",
     "home": "Início"
+  },
+  "server": {
+    "network": "Sem conexão com o servidor. Tente de novo.",
+    "internal": "Algo deu errado no servidor. Tente de novo.",
+    "unauthorized": "Sua sessão expirou. Recarregue a página.",
+    "too_fast": "Calma: espere um segundo entre as tentativas.",
+    "conflict": "Essa jogada se cruzou com outra. Tente de novo.",
+    "round_finished": "Essa rodada já terminou.",
+    "round_not_found": "Rodada não encontrada.",
+    "game_not_found": "Partida não encontrada.",
+    "game_over": "Essa partida já terminou.",
+    "invalid_expression": "O servidor não entendeu a expressão."
+  },
+  "profile": {
+    "title": "Perfil",
+    "anonymous": "Você está jogando sem conta. Entre com Google para guardar seu progresso em qualquer aparelho e aparecer no ranking.",
+    "linkGoogle": "Entrar com Google",
+    "linkError": "Não foi possível conectar com o Google.",
+    "username": "Nome no ranking",
+    "usernameHint": "De 3 a 20 letras, números ou _",
+    "save": "Salvar",
+    "saved": "Nome salvo.",
+    "signOut": "Sair",
+    "offline": "O servidor não está configurado neste ambiente.",
+    "errors": {
+      "invalid": "Use de 3 a 20 letras, números ou _.",
+      "taken": "Esse nome já está em uso.",
+      "anonymous": "Entre com Google para escolher um nome.",
+      "error": "Não foi possível salvar. Tente de novo."
+    }
   }
 }

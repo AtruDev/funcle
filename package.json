@@ -11,9 +11,11 @@
     "format:check": "prettier --check .",
     "test": "vitest",
     "test:run": "vitest run",
-    "typecheck": "tsc -b"
+    "typecheck": "tsc -b",
+    "sync:shared": "node scripts/sync-shared.mjs"
   },
   "dependencies": {
+    "@supabase/supabase-js": "^2.120.0",
     "i18next": "^27.2.11",
     "i18next-browser-languagedetector": "^8.3.1",
     "mathjs": "^15.3.0",

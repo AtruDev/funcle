@@ -1,23 +1,16 @@
 import { create } from 'zustand';
-import {
-  CLASSIC_LEVELS,
-  MAX_ATTEMPTS_PER_ROUND,
-  checkGuess,
-  generateFunction,
-  mulberry32,
-  randomSeed,
-  roundPoints,
-  type ExpressionError,
-  type GeneratedFunction,
-} from '@shared/index.ts';
+import { checkGuess, type ExpressionError } from '@shared/index.ts';
+import { ApiError, defaultApi, type GameApi, type RoundInfo, type RoundStatus } from './api.ts';
 
-export type RoundStatus = 'playing' | 'solved' | 'skipped' | 'failed';
+export type { RoundStatus };
 
-export type Round = {
-  fn: GeneratedFunction;
-  attempts: number;
+/** Rodada já encerrada, para a tela de resultado. */
+export type FinishedRound = {
+  level: number;
   status: RoundStatus;
+  attempts: number;
   points: number;
+  expression: string;
 };
 
 /** Retorno do último Testar, para a mensagem abaixo do campo. */
@@ -25,110 +18,161 @@ export type Feedback =
   | { kind: 'error'; error: ExpressionError }
   | { kind: 'wrong'; proximity: number }
   | { kind: 'correct'; points: number }
+  | { kind: 'server'; code: string }
   | null;
 
 type GameState = {
-  rounds: Round[];
-  index: number;
+  api: GameApi;
+  gameId: string | null;
+  current: RoundInfo | null;
+  /** Expressão revelada da rodada atual (quando ela termina). */
+  answer: string | null;
+  history: FinishedRound[];
   finished: boolean;
+  busy: boolean;
+  /** Falha ao carregar a rodada (rede, servidor). */
+  loadError: string | null;
   feedback: Feedback;
-  /** Começa uma partida nova de 5 rodadas. */
-  start(): void;
-  /** Testa um palpite. Erro de sintaxe não gasta tentativa. */
-  submit(guess: string): void;
-  /** Desiste da rodada atual (0 pontos) e mostra a resposta. */
-  skip(): void;
-  /** Vai para a próxima rodada ou para o resultado. */
-  next(): void;
+  start(): Promise<void>;
+  submit(guess: string): Promise<void>;
+  skip(): Promise<void>;
+  next(): Promise<void>;
+  /** Tenta carregar de novo a rodada da partida atual depois de um erro. */
+  resume(): Promise<void>;
+  /** Troca a API (testes). */
+  setApi(api: GameApi): void;
 };
 
-// ---------- funções recentes (para não repetir entre partidas) ----------
-
-const RECENT_KEY = 'funcle.recent';
-const RECENT_LIMIT = 20;
-
-function loadRecent(): string[] {
-  try {
-    const raw = localStorage.getItem(RECENT_KEY);
-    const parsed: unknown = raw ? JSON.parse(raw) : [];
-    return Array.isArray(parsed) ? parsed.filter((s): s is string => typeof s === 'string') : [];
-  } catch {
-    return [];
-  }
-}
-
-function saveRecent(list: string[]): void {
-  try {
-    localStorage.setItem(RECENT_KEY, JSON.stringify(list.slice(-RECENT_LIMIT)));
-  } catch {
-    // navegação privada ou armazenamento bloqueado: segue sem lembrar
-  }
-}
-
-// ---------- estado ----------
-
-const updateCurrent = (rounds: Round[], index: number, patch: Partial<Round>): Round[] =>
-  rounds.map((r, i) => (i === index ? { ...r, ...patch } : r));
+const codeOf = (err: unknown) => (err instanceof ApiError ? err.code : 'network');
 
 export const useGame = create<GameState>((set, get) => ({
-  rounds: [],
-  index: 0,
+  api: defaultApi,
+  gameId: null,
+  current: null,
+  answer: null,
+  history: [],
   finished: false,
+  busy: false,
+  loadError: null,
   feedback: null,
 
-  start() {
-    const rng = mulberry32(randomSeed());
-    const recent = loadRecent();
-    const rounds: Round[] = CLASSIC_LEVELS.map((level) => {
-      const fn = generateFunction(level, rng, { recent: recent.slice(-RECENT_LIMIT) });
-      recent.push(fn.expression);
-      return { fn, attempts: 0, status: 'playing', points: 0 };
-    });
-    saveRecent(recent);
-    set({ rounds, index: 0, finished: false, feedback: null });
+  setApi(api) {
+    set({ api, gameId: null, current: null, answer: null, history: [], finished: false });
   },
 
-  submit(guess) {
-    const { rounds, index } = get();
-    const round = rounds[index];
-    if (!round || round.status !== 'playing') return;
-
-    const result = checkGuess(guess, round.fn.samples);
-    if (!result.ok) {
-      set({ feedback: { kind: 'error', error: result.error } });
-      return;
-    }
-
-    const attempts = round.attempts + 1;
-    if (result.correct) {
-      const points = roundPoints(attempts);
-      set({
-        rounds: updateCurrent(rounds, index, { attempts, status: 'solved', points }),
-        feedback: { kind: 'correct', points },
-      });
-      return;
-    }
-
-    const status: RoundStatus = attempts >= MAX_ATTEMPTS_PER_ROUND ? 'failed' : 'playing';
+  async start() {
     set({
-      rounds: updateCurrent(rounds, index, { attempts, status }),
-      feedback: { kind: 'wrong', proximity: result.proximity },
+      busy: true,
+      loadError: null,
+      feedback: null,
+      finished: false,
+      history: [],
+      answer: null,
     });
+    try {
+      const round = await get().api.startRound();
+      set({ current: round, gameId: round.gameId });
+    } catch (err) {
+      set({ current: null, loadError: codeOf(err) });
+    } finally {
+      set({ busy: false });
+    }
   },
 
-  skip() {
-    const { rounds, index } = get();
-    if (rounds[index]?.status !== 'playing') return;
-    set({ rounds: updateCurrent(rounds, index, { status: 'skipped' }), feedback: null });
+  async submit(guess) {
+    const { current, api, busy } = get();
+    if (!current || current.status !== 'playing' || busy) return;
+
+    // confere a sintaxe aqui mesmo: erro de digitação não vai ao servidor nem gasta tentativa
+    const local = checkGuess(guess, current.samples);
+    if (!local.ok) {
+      set({ feedback: { kind: 'error', error: local.error } });
+      return;
+    }
+
+    set({ busy: true });
+    try {
+      const r = await api.submitGuess(current.roundId, guess);
+      set({
+        current: { ...current, status: r.status, attempts: r.attempts, points: r.points },
+        answer: r.expression ?? null,
+        feedback: r.correct
+          ? { kind: 'correct', points: r.points }
+          : { kind: 'wrong', proximity: r.proximity ?? local.proximity },
+      });
+    } catch (err) {
+      set({ feedback: { kind: 'server', code: codeOf(err) } });
+    } finally {
+      set({ busy: false });
+    }
   },
 
-  next() {
-    const { rounds, index } = get();
-    if (rounds[index]?.status === 'playing') return;
-    if (index + 1 >= rounds.length) set({ finished: true, feedback: null });
-    else set({ index: index + 1, feedback: null });
+  async skip() {
+    const { current, api, busy } = get();
+    if (!current || current.status !== 'playing' || busy) return;
+    set({ busy: true });
+    try {
+      const r = await api.skipRound(current.roundId);
+      set({
+        current: { ...current, status: r.status, attempts: r.attempts, points: r.points },
+        answer: r.expression ?? null,
+        feedback: null,
+      });
+    } catch (err) {
+      set({ feedback: { kind: 'server', code: codeOf(err) } });
+    } finally {
+      set({ busy: false });
+    }
+  },
+
+  async next() {
+    const { current, answer, history, gameId, api, busy } = get();
+    if (!current || current.status === 'playing' || busy) return;
+
+    const done: FinishedRound = {
+      level: current.level,
+      status: current.status,
+      attempts: current.attempts,
+      points: current.points,
+      expression: answer ?? '',
+    };
+    const newHistory = [...history, done];
+
+    if (current.roundIndex + 1 >= current.totalRounds) {
+      set({ history: newHistory, finished: true, feedback: null });
+      return;
+    }
+
+    set({ busy: true, history: newHistory, feedback: null, loadError: null });
+    try {
+      const round = await api.startRound(gameId ?? undefined);
+      set({ current: round, answer: null });
+    } catch (err) {
+      // sem rodada na tela: a tela mostra o erro e o botão de tentar de novo (resume)
+      set({ current: null, answer: null, loadError: codeOf(err) });
+    } finally {
+      set({ busy: false });
+    }
+  },
+
+  async resume() {
+    const { gameId, api } = get();
+    if (!gameId) return get().start();
+    set({ busy: true, loadError: null });
+    try {
+      // o servidor devolve a rodada em andamento ou sorteia a próxima
+      const round = await api.startRound(gameId);
+      set({ current: round, answer: null });
+    } catch (err) {
+      set({ loadError: codeOf(err) });
+    } finally {
+      set({ busy: false });
+    }
   },
 }));
 
-/** Soma dos pontos da partida. */
-export const totalPoints = (rounds: Round[]) => rounds.reduce((sum, r) => sum + r.points, 0);
+/** Pontos da partida até agora (rodadas encerradas + a atual). */
+export function totalPoints(state: Pick<GameState, 'history' | 'current' | 'finished'>): number {
+  const done = state.history.reduce((sum, r) => sum + r.points, 0);
+  return state.finished ? done : done + (state.current?.points ?? 0);
+}

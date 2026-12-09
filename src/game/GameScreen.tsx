@@ -6,6 +6,7 @@ import { displayExpression } from './format.ts';
 import { applyKey, type KeyAction } from './keyboard.ts';
 import { MathKeyboard } from './MathKeyboard.tsx';
 import { ResultScreen } from './ResultScreen.tsx';
+import { useAuth } from '../lib/auth.ts';
 import { totalPoints, useGame } from './store.ts';
 
 /** Celular e tablet: o teclado do sistema não abre, só o da tela. */
@@ -17,19 +18,43 @@ function useErrorText() {
 }
 
 export function GameScreen() {
-  const { rounds, index, finished, start } = useGame();
-  const round = rounds[index];
+  const { t } = useTranslation();
+  const { current, finished, loadError, start, resume } = useGame();
+  const authReady = useAuth((s) => s.ready);
 
-  // partida nova ao abrir a tela (ou continua a que está pela metade)
+  // partida nova ao abrir a tela (ou continua a que está pela metade),
+  // depois que a sessão (anônima ou Google) estiver pronta
   useEffect(() => {
+    if (!authReady) return;
     const s = useGame.getState();
-    if (s.rounds.length === 0 || s.finished) start();
-  }, [start]);
+    if ((!s.current && !s.loadError) || s.finished) void start();
+  }, [authReady, start]);
 
   if (finished) return <ResultScreen />;
-  if (!round) return null;
+  if (loadError) {
+    return (
+      <main className="game game--message">
+        <p className="game__status game__status--error">
+          {t(`server.${loadError}`, t('server.internal'))}
+        </p>
+        <button type="button" className="btn btn--primary" onClick={() => void resume()}>
+          {t('game.retry')}
+        </button>
+        <a href="#" className="btn btn--ghost">
+          {t('result.home')}
+        </a>
+      </main>
+    );
+  }
+  if (!current) {
+    return (
+      <main className="game game--message">
+        <p className="game__status game__status--muted">{t('game.loading')}</p>
+      </main>
+    );
+  }
   // a key remonta a rodada: campo e preview começam vazios a cada rodada nova
-  return <RoundView key={`${index}:${round.fn.expression}`} />;
+  return <RoundView key={current.roundId} />;
 }
 
 function RoundView() {
@@ -37,8 +62,8 @@ function RoundView() {
   const lang = i18n.resolvedLanguage === 'en' ? 'en' : 'pt';
   const errorText = useErrorText();
 
-  const { rounds, index, feedback, submit, skip, next } = useGame();
-  const round = rounds[index];
+  const game = useGame();
+  const { current: round, answer, feedback, busy, submit, skip, next } = game;
 
   const [text, setText] = useState('');
   const [preview, setPreview] = useState('');
@@ -64,14 +89,14 @@ function RoundView() {
   }, [text]);
 
   const live = useMemo(
-    () => (round && preview.trim() ? checkGuess(preview, round.fn.samples) : null),
+    () => (round && preview.trim() ? checkGuess(preview, round.samples) : null),
     [preview, round],
   );
 
   if (!round) return null;
 
   const playing = round.status === 'playing';
-  const isLast = index === rounds.length - 1;
+  const isLast = round.roundIndex + 1 >= round.totalRounds;
 
   const onKey = (action: KeyAction) => {
     const input = inputRef.current;
@@ -92,7 +117,7 @@ function RoundView() {
     if (!playing || !text.trim()) return;
     setPreview(text);
     setSubmitted(text);
-    submit(text);
+    void submit(text);
   };
 
   // mensagem abaixo do campo
@@ -105,6 +130,8 @@ function RoundView() {
     status = { text: errorText(feedback.error), tone: 'error' };
   } else if (feedback?.kind === 'wrong' && submitted === text) {
     status = { text: t('game.wrong', { proximity: feedback.proximity }), tone: 'info' };
+  } else if (feedback?.kind === 'server' && submitted === text) {
+    status = { text: t(`server.${feedback.code}`, t('server.internal')), tone: 'error' };
   } else if (live && !live.ok) {
     status = { text: errorText(live.error), tone: 'muted' };
   }
@@ -116,15 +143,15 @@ function RoundView() {
           ← Funcle
         </a>
         <span>
-          {t('game.round', { n: index + 1, total: rounds.length })} ·{' '}
-          {t('game.level', { level: round.fn.level })}
+          {t('game.round', { n: round.roundIndex + 1, total: round.totalRounds })} ·{' '}
+          {t('game.level', { level: round.level })}
         </span>
-        <span className="game__score">{t('game.points', { points: totalPoints(rounds) })}</span>
+        <span className="game__score">{t('game.points', { points: totalPoints(game) })}</span>
       </header>
 
       <GraphCanvas
         label={t('game.graphLabel')}
-        target={round.fn.samples}
+        target={round.samples}
         guess={live?.ok ? live.samples : null}
         near={live?.ok ? live.near : null}
       />
@@ -173,30 +200,40 @@ function RoundView() {
         {status?.text ?? (round.attempts > 0 ? t('game.attempts', { count: round.attempts }) : ' ')}
       </p>
 
-      {!playing && (
+      {!playing && answer && (
         <div className="game__answer">
           <span>{t('game.answer')}</span>
-          <code>f(x) = {displayExpression(round.fn.expression, lang)}</code>
+          <code>f(x) = {displayExpression(answer, lang)}</code>
         </div>
       )}
 
       <div className="game__actions">
         {playing ? (
           <>
-            <button type="button" className="btn btn--ghost" onClick={skip}>
+            <button
+              type="button"
+              className="btn btn--ghost"
+              onClick={() => void skip()}
+              disabled={busy}
+            >
               {t('game.skip')}
             </button>
             <button
               type="button"
               className="btn btn--primary"
               onClick={onSubmit}
-              disabled={!text.trim()}
+              disabled={!text.trim() || busy}
             >
               {t('game.test')}
             </button>
           </>
         ) : (
-          <button type="button" className="btn btn--primary btn--wide" onClick={next}>
+          <button
+            type="button"
+            className="btn btn--primary btn--wide"
+            onClick={() => void next()}
+            disabled={busy}
+          >
             {isLast ? t('game.seeResult') : t('game.next')}
           </button>
         )}

@@ -1,0 +1,5 @@
+{
+  "imports": {
+    "mathjs": "npm:mathjs@15.3.0"
+  }
+}

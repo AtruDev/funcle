@@ -4,7 +4,9 @@
   },
   "home": {
     "play": "Play",
-    "how": "Look at the graph, type f(x) and adjust until the curves match."
+    "how": "Look at the graph, type f(x) and adjust until the curves match.",
+    "profile": "Profile",
+    "signIn": "Sign in with Google"
   },
   "language": {
     "label": "Language",
@@ -30,7 +32,9 @@
     "answer": "Answer:",
     "attempts_one": "{{count}} attempt",
     "attempts_other": "{{count}} attempts",
-    "keyboard": "Math keypad"
+    "keyboard": "Math keypad",
+    "loading": "Loading…",
+    "retry": "Try again"
   },
   "keys": {
     "left": "Move cursor left",
@@ -53,5 +57,35 @@
     "playing": "—",
     "playAgain": "Play again",
     "home": "Home"
+  },
+  "server": {
+    "network": "Can't reach the server. Try again.",
+    "internal": "Something went wrong on the server. Try again.",
+    "unauthorized": "Your session expired. Reload the page.",
+    "too_fast": "Easy: wait a second between attempts.",
+    "conflict": "That move crossed with another one. Try again.",
+    "round_finished": "This round is already over.",
+    "round_not_found": "Round not found.",
+    "game_not_found": "Game not found.",
+    "game_over": "This game is already over.",
+    "invalid_expression": "The server couldn't read the expression."
+  },
+  "profile": {
+    "title": "Profile",
+    "anonymous": "You're playing without an account. Sign in with Google to keep your progress on any device and show up on the leaderboard.",
+    "linkGoogle": "Sign in with Google",
+    "linkError": "Couldn't connect to Google.",
+    "username": "Leaderboard name",
+    "usernameHint": "3 to 20 letters, numbers or _",
+    "save": "Save",
+    "saved": "Name saved.",
+    "signOut": "Sign out",
+    "offline": "The server isn't configured in this environment.",
+    "errors": {
+      "invalid": "Use 3 to 20 letters, numbers or _.",
+      "taken": "That name is taken.",
+      "anonymous": "Sign in with Google to pick a name.",
+      "error": "Couldn't save. Try again."
+    }
   }
 }
