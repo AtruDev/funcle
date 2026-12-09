@@ -256,7 +256,7 @@ A fase 3 é o ponto de decisão: se 5 pessoas jogam sem precisar de explicação
 - [x] Migrations: tabelas, RLS e índice único do diário
 - [x] Edge function `start-round`: sorteia, grava o segredo e devolve só os pontos
 - [x] Edge function `submit-guess`: valida, grava a tentativa e calcula os pontos
-- [ ] Login anônimo na primeira visita, vínculo com Google e perfil com username (anônimo e perfil prontos; falta configurar o Google no Supabase)
+- [x] Login anônimo na primeira visita, vínculo com Google e perfil com username
 - [x] Conferir na aba Network que a expressão nunca chega ao navegador
 
 ### Fase 3 · Jogo completo
