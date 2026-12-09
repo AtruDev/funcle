@@ -2,3 +2,5 @@
 export * from './window.ts';
 export * from './expression.ts';
 export * from './validate.ts';
+export * from './prng.ts';
+export * from './generator.ts';
