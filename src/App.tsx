@@ -2,9 +2,9 @@ import { Suspense, lazy, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { LANGUAGES, type Language } from './i18n';
 
-// carregado sob demanda: traz o mathjs, que a página inicial não precisa
-const GraphDemo = lazy(() =>
-  import('./graph/GraphDemo.tsx').then((m) => ({ default: m.GraphDemo })),
+// carregada sob demanda: traz o mathjs, que a página inicial não precisa
+const GameScreen = lazy(() =>
+  import('./game/GameScreen.tsx').then((m) => ({ default: m.GameScreen })),
 );
 
 function useHash() {
@@ -22,12 +22,13 @@ export default function App() {
   const hash = useHash();
   const current = (i18n.resolvedLanguage ?? 'pt') as Language;
 
-  if (hash === '#grafico')
+  if (hash === '#jogar') {
     return (
       <Suspense fallback={null}>
-        <GraphDemo />
+        <GameScreen />
       </Suspense>
     );
+  }
 
   return (
     <main className="home">
@@ -54,7 +55,10 @@ export default function App() {
         </svg>
         <h1>Funcle</h1>
         <p className="home__tagline">{t('app.tagline')}</p>
-        <p className="home__soon">{t('app.comingSoon')}</p>
+        <p className="home__how">{t('home.how')}</p>
+        <a href="#jogar" className="btn btn--primary btn--big">
+          {t('home.play')}
+        </a>
       </section>
     </main>
   );

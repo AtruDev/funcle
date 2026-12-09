@@ -1,11 +1,57 @@
 {
   "app": {
-    "tagline": "Guess the function from its graph.",
-    "comingSoon": "Under construction. Come back soon!"
+    "tagline": "Guess the function from its graph."
+  },
+  "home": {
+    "play": "Play",
+    "how": "Look at the graph, type f(x) and adjust until the curves match."
   },
   "language": {
     "label": "Language",
     "pt": "Português",
     "en": "English"
+  },
+  "game": {
+    "round": "Round {{n}} of {{total}}",
+    "level": "Level {{level}}",
+    "points": "{{points}} pts",
+    "graphLabel": "Graph of the target function and your guess",
+    "inputLabel": "Your function",
+    "placeholder": "type or use the keypad",
+    "clear": "Clear",
+    "test": "Check",
+    "skip": "Skip",
+    "next": "Next round",
+    "seeResult": "See result",
+    "correct": "Correct! +{{points}} points",
+    "wrong": "Not yet: {{proximity}}% of the points are close.",
+    "skipped": "Round skipped.",
+    "failed": "Out of attempts.",
+    "answer": "Answer:",
+    "attempts_one": "{{count}} attempt",
+    "attempts_other": "{{count}} attempts",
+    "keyboard": "Math keypad"
+  },
+  "keys": {
+    "left": "Move cursor left",
+    "right": "Move cursor right",
+    "backspace": "Delete"
+  },
+  "errors": {
+    "empty": "Type a function.",
+    "tooLong": "Expression too long.",
+    "syntax": "Incomplete expression: check parentheses and operators.",
+    "unknownSymbol": "I don't know “{{detail}}”. Use x, numbers, π and e.",
+    "unknownFunction": "The function “{{detail}}” isn't available.",
+    "forbidden": "That kind of expression isn't accepted."
+  },
+  "result": {
+    "title": "Game over",
+    "total": "{{points}} of {{max}} points",
+    "skipped": "skipped",
+    "failed": "not solved",
+    "playing": "—",
+    "playAgain": "Play again",
+    "home": "Home"
   }
 }

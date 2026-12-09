@@ -1,11 +1,57 @@
 {
   "app": {
-    "tagline": "Adivinhe a função pelo gráfico.",
-    "comingSoon": "Em construção. Volte em breve!"
+    "tagline": "Adivinhe a função pelo gráfico."
+  },
+  "home": {
+    "play": "Jogar",
+    "how": "Veja o gráfico, digite f(x) e ajuste até as curvas coincidirem."
   },
   "language": {
     "label": "Idioma",
     "pt": "Português",
     "en": "English"
+  },
+  "game": {
+    "round": "Rodada {{n}} de {{total}}",
+    "level": "Nível {{level}}",
+    "points": "{{points}} pts",
+    "graphLabel": "Gráfico da função alvo e do seu palpite",
+    "inputLabel": "Sua função",
+    "placeholder": "digite ou use o teclado",
+    "clear": "Limpar",
+    "test": "Testar",
+    "skip": "Pular",
+    "next": "Próxima rodada",
+    "seeResult": "Ver resultado",
+    "correct": "Acertou! +{{points}} pontos",
+    "wrong": "Ainda não: {{proximity}}% dos pontos estão perto.",
+    "skipped": "Rodada pulada.",
+    "failed": "Acabaram as tentativas.",
+    "answer": "Resposta:",
+    "attempts_one": "{{count}} tentativa",
+    "attempts_other": "{{count}} tentativas",
+    "keyboard": "Teclado matemático"
+  },
+  "keys": {
+    "left": "Mover o cursor para a esquerda",
+    "right": "Mover o cursor para a direita",
+    "backspace": "Apagar"
+  },
+  "errors": {
+    "empty": "Digite uma função.",
+    "tooLong": "Expressão longa demais.",
+    "syntax": "Expressão incompleta: confira parênteses e operadores.",
+    "unknownSymbol": "Não conheço “{{detail}}”. Use x, números, π e e.",
+    "unknownFunction": "A função “{{detail}}” não está disponível.",
+    "forbidden": "Esse tipo de expressão não é aceito."
+  },
+  "result": {
+    "title": "Fim de partida",
+    "total": "{{points}} de {{max}} pontos",
+    "skipped": "pulada",
+    "failed": "sem acerto",
+    "playing": "—",
+    "playAgain": "Jogar de novo",
+    "home": "Início"
   }
 }

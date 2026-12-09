@@ -63,12 +63,12 @@ export function normalize(input: string): string {
   // vírgula decimal
   s = s.replace(/,/g, '.');
 
-  // nomes em português
+  // nomes em português. Lookaround de letras em vez de \b: em "2sen(x)" não há fronteira entre 2 e s
   s = s
-    .replace(/\bsen\b/g, 'sin')
-    .replace(/\btg\b/g, 'tan')
-    .replace(/\bln\b/g, 'log')
-    .replace(/\braiz\b/g, 'sqrt');
+    .replace(/(?<![a-z])sen(?![a-z])/g, 'sin')
+    .replace(/(?<![a-z])tg(?![a-z])/g, 'tan')
+    .replace(/(?<![a-z])ln(?![a-z])/g, 'log')
+    .replace(/(?<![a-z])raiz(?![a-z])/g, 'sqrt');
 
   // √( ... ) e √x, √2, √pi
   s = s.replace(/√\s*\(/g, 'sqrt(');
@@ -80,7 +80,7 @@ export function normalize(input: string): string {
 
   // função sem parênteses: "sin x", "sin 2x", "log 3"
   s = s.replace(
-    new RegExp(`\\b(${FN_NAMES})\\s+(\\d*\\.?\\d*x|\\d*\\.?\\d+|pi|e)(?![\\w(])`, 'g'),
+    new RegExp(`(?<![a-z])(${FN_NAMES})\\s+(\\d*\\.?\\d*x|\\d*\\.?\\d+|pi|e)(?![\\w(])`, 'g'),
     '$1($2)',
   );
 

@@ -249,7 +249,7 @@ A fase 3 é o ponto de decisão: se 5 pessoas jogam sem precisar de explicação
 - [x] Testes com todos os casos difíceis da seção de validação
 - [x] PRNG com semente e gerador dos níveis 1 a 3, com filtro de jogabilidade
 - [x] Canvas: grade, eixos, alvo, palpite e trecho que coincide
-- [ ] Tela de jogo com preview ao vivo, teclado na tela e 5 rodadas locais
+- [x] Tela de jogo com preview ao vivo, teclado na tela e 5 rodadas locais
 
 ### Fase 2 · Servidor
 
