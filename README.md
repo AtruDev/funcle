@@ -2,7 +2,7 @@
 
 Guess the hidden function from its graph. Type `f(x)`, see your guess drawn over the target, and adjust until the curves match.
 
-Status: phase 0 (foundation). See the planning doc (in Portuguese) for the full design.
+Status: phase 0 done, live at https://funcle-three.vercel.app. See the planning doc (in Portuguese) for the full design.
 
 ## Stack
 
