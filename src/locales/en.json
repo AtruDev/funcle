@@ -128,7 +128,9 @@
     "dailyText": "The same function for everyone, 6 tries. One a day.",
     "dailyPlaying": "You've started today's. Pick up where you left off.",
     "dailySolved": "Done today: {{count}}/{{max}}.",
-    "dailyMissed": "Not today. A new one comes tomorrow."
+    "dailyMissed": "Not today. A new one comes tomorrow.",
+    "transform": "Transformations",
+    "transformText": "Study mode: adjust a, b, c and d until the base function becomes the graph. No leaderboard."
   },
   "hints": {
     "label": "Hints",
@@ -174,7 +176,8 @@
     "syntaxLog": "natural log and exponential",
     "syntaxConst": "constants (pi also works)",
     "syntaxDecimal": "decimals with a point or a comma",
-    "daily": "one function a day, the same for everyone, with 6 tries and no hints. Resets at midnight Brasília time."
+    "daily": "one function a day, the same for everyone, with 6 tries and no hints. Resets at midnight Brasília time.",
+    "transform": "you see the base function g(x); adjust a, b, c and d in f(x) = a · g(b(x − c)) + d until it matches. No points or leaderboard."
   },
   "daily": {
     "title": "Challenge of {{date}}",
@@ -199,5 +202,35 @@
     "joinAnonymous": "To show up on the leaderboard, sign in with Google and pick a name.",
     "joinUsername": "To show up on the leaderboard, pick a name.",
     "joinLink": "Go to profile"
+  },
+  "transform": {
+    "graphLabel": "Graph of the target and of the function with your parameters",
+    "params": "Parameters",
+    "a": "stretches or squashes vertically; negative flips it upside down",
+    "b": "stretches or squashes horizontally; negative mirrors it",
+    "c": "shifts right (negative: left)",
+    "d": "shifts up (negative: down)",
+    "less": "Decrease {{name}}",
+    "more": "Increase {{name}}",
+    "nonZero": "can't be zero",
+    "match": "The curves match at {{value}}% of the points.",
+    "solved": "It matches!",
+    "revealed": "That was the answer.",
+    "next": "Next graph",
+    "reveal": "Show answer",
+    "reset": "Back to g(x)"
+  },
+  "stats": {
+    "title": "Stats",
+    "rounds": "Rounds played",
+    "rate": "Solved",
+    "avgAttempts": "Average tries per solve",
+    "dailyStreak": "Daily streak",
+    "bestDailyStreak": "Best daily streak",
+    "bestClassic": "Best classic game",
+    "bestInfinite": "Endless record",
+    "byFamily": "Solved by family",
+    "empty": "Play a round to see your stats here.",
+    "error": "Couldn't load your stats."
   }
 }

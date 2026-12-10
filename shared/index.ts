@@ -7,3 +7,4 @@ export * from './generator.ts';
 export * from './scoring.ts';
 export * from './hints.ts';
 export * from './daily.ts';
+export * from './transform.ts';

@@ -15,6 +15,9 @@ import { RankingScreen } from './ranking/RankingScreen.tsx';
 const GameScreen = lazy(() =>
   import('./game/GameScreen.tsx').then((m) => ({ default: m.GameScreen })),
 );
+const TransformScreen = lazy(() =>
+  import('./transform/TransformScreen.tsx').then((m) => ({ default: m.TransformScreen })),
+);
 
 function useHash() {
   const [hash, setHash] = useState(() => window.location.hash);
@@ -93,6 +96,13 @@ export default function App() {
   if (hash === '#perfil') return <ProfileScreen />;
   if (hash === '#como-jogar') return <HowToPlay />;
   if (hash === '#ranking') return <RankingScreen />;
+  if (hash === '#transformacoes') {
+    return (
+      <Suspense fallback={null}>
+        <TransformScreen />
+      </Suspense>
+    );
+  }
 
   // #jogar ficou do começo do projeto: vale como clássico
   const mode =
@@ -153,6 +163,10 @@ export default function App() {
         <a href="#infinito" className="modes__item">
           <span className="modes__name">{t('modes.infinite')}</span>
           <span className="modes__text">{t('modes.infiniteText')}</span>
+        </a>
+        <a href="#transformacoes" className="modes__item">
+          <span className="modes__name">{t('modes.transform')}</span>
+          <span className="modes__text">{t('modes.transformText')}</span>
         </a>
       </nav>
 

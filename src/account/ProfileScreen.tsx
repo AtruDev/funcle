@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { USERNAME_PATTERN, useAuth } from '../lib/auth.ts';
 import { supabase } from '../lib/supabase.ts';
+import { StatsSection } from './Stats.tsx';
 
 export function ProfileScreen() {
   const { t } = useTranslation();
@@ -105,6 +106,8 @@ export function ProfileScreen() {
           {status.text}
         </p>
       )}
+
+      <StatsSection userId={user.id} />
     </main>
   );
 }

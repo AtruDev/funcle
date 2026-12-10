@@ -124,3 +124,13 @@ describe('formatos', () => {
     expect(displayDuration(3729)).toBe('1:02:09');
   });
 });
+
+describe('analytics', () => {
+  it('cada tela vira uma página, sem query string', async () => {
+    const { hashToPath } = await import('../src/lib/paths.ts');
+    expect(hashToPath('')).toBe('/');
+    expect(hashToPath('#')).toBe('/');
+    expect(hashToPath('#diario')).toBe('/diario');
+    expect(hashToPath('#perfil?code=abc')).toBe('/perfil');
+  });
+});

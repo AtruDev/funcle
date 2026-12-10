@@ -925,3 +925,142 @@ a.modes__item:hover {
   color: var(--muted);
   text-align: center;
 }
+
+/* transformações */
+.transform__base,
+.transform__formula {
+  margin: 0;
+}
+
+.transform__family {
+  color: var(--muted);
+}
+
+.transform__formula {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 1.0625rem;
+}
+
+.params {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.params__row {
+  display: grid;
+  grid-template-columns: 1.5em 1fr auto;
+  align-items: center;
+  gap: 4px 10px;
+}
+
+.params__name {
+  font-size: 1.25rem;
+  font-weight: 700;
+  font-style: italic;
+}
+
+.params__about {
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+.params__stepper {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.params__btn {
+  width: 44px;
+  height: 44px;
+  font-size: 1.25rem;
+}
+
+.params__value {
+  min-width: 3ch;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+}
+
+/* estatísticas do perfil */
+.stats {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.stats h2,
+.stats h3 {
+  margin: 8px 0 0;
+}
+
+.stats h3 {
+  font-size: 1rem;
+}
+
+.stats__tiles {
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 8px;
+}
+
+.stats__tile {
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+}
+
+.stats__tile dt {
+  color: var(--muted);
+  font-size: 0.8125rem;
+}
+
+.stats__tile dd {
+  margin: 2px 0 0;
+  font-size: 1.375rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.stats__families {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.stats__family {
+  display: grid;
+  grid-template-columns: minmax(7em, 1fr) 2fr auto;
+  align-items: center;
+  gap: 10px;
+}
+
+.stats__bar {
+  height: 8px;
+  border-radius: 4px;
+  background: var(--key);
+  overflow: hidden;
+}
+
+.stats__bar span {
+  display: block;
+  height: 100%;
+  background: var(--ok);
+}
+
+.stats__count {
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+}
+
+.stats__empty {
+  margin: 0;
+  color: var(--muted);
+}

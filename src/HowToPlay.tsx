@@ -41,6 +41,9 @@ export function HowToPlay() {
         <li>
           <strong>{t('modes.infinite')}:</strong> {t('modes.infiniteText')}
         </li>
+        <li>
+          <strong>{t('modes.transform')}:</strong> {t('howto.transform')}
+        </li>
       </ul>
 
       <h2>{t('howto.hints')}</h2>

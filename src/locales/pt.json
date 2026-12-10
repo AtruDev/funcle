@@ -128,7 +128,9 @@
     "dailyText": "A mesma função para todo mundo, 6 tentativas. Uma por dia.",
     "dailyPlaying": "Você começou o de hoje. Continue de onde parou.",
     "dailySolved": "Feito hoje: {{count}}/{{max}}.",
-    "dailyMissed": "Hoje não deu. Amanhã tem outro."
+    "dailyMissed": "Hoje não deu. Amanhã tem outro.",
+    "transform": "Transformações",
+    "transformText": "Modo de estudo: ajuste a, b, c e d até a função base virar o gráfico. Sem ranking."
   },
   "hints": {
     "label": "Dicas",
@@ -174,7 +176,8 @@
     "syntaxLog": "logaritmo natural e exponencial",
     "syntaxConst": "constantes (pi também vale)",
     "syntaxDecimal": "decimais com vírgula ou ponto",
-    "daily": "uma função por dia, igual para todo mundo, com 6 tentativas e sem dicas. Vira à meia-noite de Brasília."
+    "daily": "uma função por dia, igual para todo mundo, com 6 tentativas e sem dicas. Vira à meia-noite de Brasília.",
+    "transform": "aparece a função base g(x); ajuste a, b, c e d em f(x) = a · g(b(x − c)) + d até coincidir. Sem pontos nem ranking."
   },
   "daily": {
     "title": "Desafio de {{date}}",
@@ -199,5 +202,35 @@
     "joinAnonymous": "Para aparecer no ranking, entre com Google e escolha um nome.",
     "joinUsername": "Para aparecer no ranking, escolha um nome.",
     "joinLink": "Ir para o perfil"
+  },
+  "transform": {
+    "graphLabel": "Gráfico do alvo e da função com os seus parâmetros",
+    "params": "Parâmetros",
+    "a": "estica ou achata na vertical; negativo vira de cabeça para baixo",
+    "b": "estica ou achata na horizontal; negativo espelha",
+    "c": "desloca para a direita (negativo: esquerda)",
+    "d": "desloca para cima (negativo: baixo)",
+    "less": "Diminuir {{name}}",
+    "more": "Aumentar {{name}}",
+    "nonZero": "não pode ser zero",
+    "match": "As curvas coincidem em {{value}}% dos pontos.",
+    "solved": "Coincidiu!",
+    "revealed": "Essa era a resposta.",
+    "next": "Próximo gráfico",
+    "reveal": "Mostrar resposta",
+    "reset": "Voltar para g(x)"
+  },
+  "stats": {
+    "title": "Estatísticas",
+    "rounds": "Rodadas jogadas",
+    "rate": "Acertos",
+    "avgAttempts": "Média de tentativas por acerto",
+    "dailyStreak": "Sequência no diário",
+    "bestDailyStreak": "Maior sequência no diário",
+    "bestClassic": "Melhor partida no clássico",
+    "bestInfinite": "Recorde no infinito",
+    "byFamily": "Acertos por família",
+    "empty": "Jogue uma rodada para ver suas estatísticas aqui.",
+    "error": "Não foi possível carregar as estatísticas."
   }
 }
