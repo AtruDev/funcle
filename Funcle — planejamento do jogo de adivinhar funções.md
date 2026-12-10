@@ -277,10 +277,10 @@ A fase 3 é o ponto de decisão: se 5 pessoas jogam sem precisar de explicação
 
 ### Fase 5 · Lançamento
 
-- [ ] Modo transformações
-- [ ] Tela de perfil com estatísticas
-- [ ] Vercel Analytics
-- [ ] README em inglês com um GIF do jogo
+- [x] Modo transformações
+- [x] Tela de perfil com estatísticas
+- [x] Vercel Analytics (falta ligar no painel da Vercel)
+- [ ] README em inglês com um GIF do jogo (texto pronto; falta o GIF)
 - [ ] Post de lançamento
 
 ## Riscos, decisões e próximos passos
