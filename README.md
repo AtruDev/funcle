@@ -4,7 +4,7 @@ Guess the hidden function from its graph. Type `f(x)`, watch your guess drawn ov
 
 **Play:** https://funcle-three.vercel.app · in Portuguese and English
 
-<!-- TODO: GIF of a round (graph, live preview, green matching segment) -->
+![A round of Funcle: the guess is drawn over the target and turns green where the curves match](docs/demo.gif)
 
 ## How it plays
 

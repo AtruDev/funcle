@@ -280,7 +280,7 @@ A fase 3 é o ponto de decisão: se 5 pessoas jogam sem precisar de explicação
 - [x] Modo transformações
 - [x] Tela de perfil com estatísticas
 - [x] Vercel Analytics
-- [ ] README em inglês com um GIF do jogo (texto pronto; falta o GIF)
+- [x] README em inglês com um GIF do jogo
 - [ ] Post de lançamento
 
 ## Riscos, decisões e próximos passos
